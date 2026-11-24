@@ -1,8 +1,22 @@
-# Projet Cablissimo - SAE 2.04
+# Cablissimo : boutique en ligne de câbles
 
-Ce projet porte sur le développement d’un site e-commerce dédié à la vente de câbles, intitulé « Cablissimo ». Il s’inscrit dans le cadre d’une Situation d’Apprentissage et d’Évaluation (SAÉ) et comprend plusieurs livrables répartis dans différents dossiers.
+Un site de vente de câbles (HDMI, USB-C, Ethernet…) avec un espace client pour commander et un espace administrateur pour gérer le catalogue, les stocks et les commandes.
 
-## Structure du Projet
+Projet de 1<sup>re</sup> année de BUT Informatique (SAÉ 2.04, mars – mai 2025), réalisé en équipe de 4.
+
+## Fonctionnalités
+
+- Catalogue filtrable par nom, type de prise et prix
+- Déclinaisons (longueur, couleur) avec un stock pour chacune, et alerte des ruptures
+- Panier, commandes, adresses de livraison et liste d'envies
+- Notes et commentaires des clients, validés par l'administrateur
+- Espace administrateur : articles, stocks, expédition des commandes et statistiques
+
+Une application Flask de 14 contrôleurs (76 routes), des pages Jinja2 avec Bootstrap, et une base MySQL de 15 tables conçue avec la méthode Merise. Les requêtes SQL sont écrites à la main et les mots de passe sont hachés.
+
+**Part de Baptiste Didier** : gestion des articles côté administrateur (déclinaisons et stock), suivi et expédition des commandes, notes et commentaires, filtres du catalogue et une partie du script SQL.
+
+## Structure du projet
 
 ### 1. Livrable 1
 Ce dossier contient les éléments de modélisation de la base de données :
@@ -25,7 +39,7 @@ Ce dossier contient l'implémentation du site e-commerce en utilisant le framewo
 
 #### Structure du site web :
 - **app.py** : Point d'entrée de l'application Flask, gestion des routes principales
-- **connexion_db.py** : Gestion de la connexion à la base de données
+- **connexion_db.py** : Connexion à la base de données, à partir des identifiants du fichier `.env`
 - **sql_projet.sql** : Script SQL final avec le schéma complet de la base de données
 - **flask_run.sh** : Script pour lancer l'application
 
@@ -54,16 +68,17 @@ La base de données du projet a évolué entre le livrable 1 et la version final
 
 ## Démarrage de l'application
 
-Pour lancer l'application :
+Python 3 et un serveur MySQL ou MariaDB sont nécessaires. Depuis le dossier `Site E-Commerce Cable` :
 
-1. S'assurer que Flask est installé : `pip install flask`
-2. Configurer la base de données MySQL
-3. Exécuter le script sql_projet.sql
-4. Lancer l'application avec : `bash flask_run.sh` ou `flask --debug --app app run`
-5. Accéder à l'application dans un navigateur à l'adresse : http://127.0.0.1:5000
+1. Installer les dépendances : `pip install -r requirements.txt`
+2. Créer une base vide (par exemple `cablissimo`) puis la remplir : `mysql -u root -p cablissimo < sql_projet.sql`
+3. Copier `.env.example` en `.env` et y renseigner vos identifiants MySQL
+4. Lancer l'application : `flask --debug --app app run`
+5. Ouvrir http://127.0.0.1:5000 dans un navigateur
 
-## Comptes utilisateurs
+## Comptes de test
 
-L'application dispose de comptes préconfigurés :
-- Admin : login: admin, mot de passe: admin@admin.fr
-- Client : login: client, mot de passe: client@client.fr
+| Rôle | Identifiant | Mot de passe |
+| :--- | :--- | :--- |
+| Administrateur | `admin` | `admin` |
+| Client | `client` | `client` |
