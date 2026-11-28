@@ -4,6 +4,12 @@ Un site de vente de câbles (HDMI, USB-C, Ethernet…) avec un espace client pou
 
 Projet de 1<sup>re</sup> année de BUT Informatique (SAÉ 2.04, mars – mai 2025), réalisé en équipe de 4.
 
+| Le catalogue (client) | La gestion des articles et des stocks (administrateur) |
+| :---: | :---: |
+| ![Catalogue](docs/cables-catalogue.webp) | ![Gestion des articles](docs/cables-admin.webp) |
+| **La fiche d'un câble : notes et commentaires** | **Les statistiques par type de câble** |
+| ![Notes et commentaires](docs/cables-avis.webp) | ![Statistiques](docs/cables-stats.webp) |
+
 ## Fonctionnalités
 
 - Catalogue filtrable par nom, type de prise et prix
@@ -82,3 +88,7 @@ Python 3 et un serveur MySQL ou MariaDB sont nécessaires. Depuis le dossier `Si
 | :--- | :--- | :--- |
 | Administrateur | `admin` | `admin` |
 | Client | `client` | `client` |
+
+---
+
+Le détail du projet, avec d'autres captures, est aussi présenté sur mon [portfolio](https://bdidier1.github.io/Portfolio_BUT3/?vue=classique#projets).
